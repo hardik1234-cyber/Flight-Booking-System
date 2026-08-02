@@ -13,6 +13,7 @@ dependencies = [
     "passlib>=1.7.4",
     "pre-commit>=4.6.1",
     "psycopg[binary]>=3.3.4",
+    "pyjwt>=2.13.0",
     "pytest>=9.1.1",
     "python-dotenv>=1.2.2",
     "sqlmodel>=0.0.39",
