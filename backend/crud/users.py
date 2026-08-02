@@ -1,6 +1,16 @@
 from models.users import UserInDB
+from passlib.context import CryptContext
 from sqlmodel import Session, select
-from utils.security import hash_password
+
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+
+def hash_password(password: str) -> str:
+    return pwd_context.hash(password)
+
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    return pwd_context.verify(plain_password, hashed_password)
 
 
 def get_user_by_email(session: Session, email: str):
@@ -13,4 +23,13 @@ def create_user(session: Session, email: str, password: str):
     session.add(user)
     session.commit()
     session.refresh(user)
+    return user
+
+
+def authenticate_user(session: Session, email: str, password: str):
+    user = get_user_by_email(session=session, email=email)
+    if not user:
+        return False
+    if not verify_password(password, user.password):
+        return False
     return user
