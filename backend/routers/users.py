@@ -24,7 +24,7 @@ async def register(
     if user:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Email already rev  gistered",
+            detail="Email already registered",
         )
     user = create_user(session=session, email=user_in.email, password=user_in.password)
 

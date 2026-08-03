@@ -18,19 +18,7 @@ def hash_password(password: str) -> str:
     return pwd_context.hash(password)
 
 
-# def verify_password(plain_password: str, hashed_password: str) -> bool:
-#     return pwd_context.verify(plain_password, hashed_password)
-
-
 def create_access_token(data: dict):
     data_to_encode = data.copy()
     encoded_jwt = jwt.encode(data_to_encode, SECRET_KEY, ALGORITHM)  # type: ignore
     return encoded_jwt
-
-    # def authenticate_user(session: Session, email: str, password: str):
-    #     user = get_user_by_email(session=session,email=email)
-    #     if not user:
-    #         return False
-    #     if not verify_password(password, user.password):
-    #         return False
-    # return user
